@@ -1,45 +1,67 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Calendar, ArrowRight, Newspaper } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+import { useToast } from "@/hooks/use-toast";
+
+const articles = [
+  {
+    title: "Lancement de L'Atelier IA",
+    date: "15 janvier 2025",
+    excerpt:
+      "Nous sommes ravis d'annoncer le lancement officiel de L'Atelier IA, une nouvelle association dédiée à l'innovation collective autour de l'intelligence artificielle en Suisse.",
+    category: "Annonce",
+  },
+  {
+    title: "Premier atelier : Introduction à l'IA pour tous",
+    date: "22 janvier 2025",
+    excerpt:
+      "Retour sur notre premier atelier qui a réuni 25 participants curieux de découvrir les fondamentaux de l'intelligence artificielle. Une session riche en échanges et en apprentissages.",
+    category: "Atelier",
+  },
+  {
+    title: "L'éthique de l'IA : pourquoi c'est important",
+    date: "5 février 2025",
+    excerpt:
+      "Dans un monde où l'IA prend de plus en plus de place, il est crucial de réfléchir aux implications éthiques. Découvrez notre approche et nos recommandations pour une IA responsable.",
+    category: "Réflexion",
+  },
+  {
+    title: "Projet incubé : Assistant IA pour PME",
+    date: "12 février 2025",
+    excerpt:
+      "Présentation du premier projet incubé au sein de L'Atelier IA : un assistant intelligent destiné à aider les PME suisses dans leur transformation numérique.",
+    category: "Projet",
+  },
+];
 
 const Blog = () => {
-  const articles = [
-    {
-      title: "Lancement de L'Atelier IA",
-      date: "15 janvier 2025",
-      excerpt:
-        "Nous sommes ravis d'annoncer le lancement officiel de L'Atelier IA, une nouvelle association dédiée à l'innovation collective autour de l'intelligence artificielle en Suisse.",
-      category: "Annonce",
-    },
-    {
-      title: "Premier atelier : Introduction à l'IA pour tous",
-      date: "22 janvier 2025",
-      excerpt:
-        "Retour sur notre premier atelier qui a réuni 25 participants curieux de découvrir les fondamentaux de l'intelligence artificielle. Une session riche en échanges et en apprentissages.",
-      category: "Atelier",
-    },
-    {
-      title: "L'éthique de l'IA : pourquoi c'est important",
-      date: "5 février 2025",
-      excerpt:
-        "Dans un monde où l'IA prend de plus en plus de place, il est crucial de réfléchir aux implications éthiques. Découvrez notre approche et nos recommandations pour une IA responsable.",
-      category: "Réflexion",
-    },
-    {
-      title: "Projet incubé : Assistant IA pour PME",
-      date: "12 février 2025",
-      excerpt:
-        "Présentation du premier projet incubé au sein de L'Atelier IA : un assistant intelligent destiné à aider les PME suisses dans leur transformation numérique.",
-      category: "Projet",
-    },
-  ];
+  const { toast } = useToast();
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+
+  const handleNewsletterSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!newsletterEmail) {
+      toast({
+        title: "Email requis",
+        description: "Veuillez entrer votre adresse email",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    toast({
+      title: "Inscription confirmée !",
+      description: "Vous recevrez nos prochaines actualités par email.",
+    });
+
+    setNewsletterEmail("");
+  };
 
   return (
-    <div className="min-h-screen">
-      <Navigation />
-
+    <>
       {/* Hero */}
       <section className="relative pt-32 pb-20 gradient-subtle">
         <div className="container mx-auto px-4">
@@ -107,16 +129,19 @@ const Blog = () => {
                   Inscrivez-vous à notre newsletter pour recevoir les dernières nouvelles, événements
                   et articles directement dans votre boîte mail.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-                  <input
+                <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                  <Input
                     type="email"
                     placeholder="votre@email.com"
-                    className="flex-1 px-4 py-3 rounded-lg bg-background text-foreground border-0 focus:ring-2 focus:ring-primary-foreground"
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    className="flex-1 bg-background text-foreground border-0"
+                    required
                   />
-                  <Button variant="secondary" size="lg" className="font-semibold">
+                  <Button type="submit" variant="secondary" size="lg" className="font-semibold">
                     S'inscrire
                   </Button>
-                </div>
+                </form>
                 <p className="text-xs mt-4 opacity-80">
                   Nous respectons votre vie privée. Désinscription possible à tout moment.
                 </p>
@@ -125,9 +150,7 @@ const Blog = () => {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 

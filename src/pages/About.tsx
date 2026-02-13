@@ -1,40 +1,36 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Target, Heart, Users, Sparkles } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+
+const values = [
+  {
+    icon: <Target className="h-8 w-8" />,
+    title: "Ouverture",
+    description:
+      "Nous accueillons toutes les personnes curieuses de l'IA, quel que soit leur niveau de connaissance. L'apprentissage se fait ensemble, dans la bienveillance.",
+  },
+  {
+    icon: <Users className="h-8 w-8" />,
+    title: "Collaboration",
+    description:
+      "Les meilleures innovations naissent de la collaboration. Nous favorisons les échanges, le partage de connaissances et la co-création entre nos membres.",
+  },
+  {
+    icon: <Heart className="h-8 w-8" />,
+    title: "Innovation responsable",
+    description:
+      "L'IA doit servir l'humain. Nous développons des solutions éthiques, transparentes et respectueuses des valeurs fondamentales de notre société.",
+  },
+  {
+    icon: <Sparkles className="h-8 w-8" />,
+    title: "Transmission",
+    description:
+      "Partager nos connaissances et accompagner les nouveaux venus est au cœur de notre mission. Chaque membre peut à la fois apprendre et enseigner.",
+  },
+];
 
 const About = () => {
-  const values = [
-    {
-      icon: <Target className="h-8 w-8" />,
-      title: "Ouverture",
-      description:
-        "Nous accueillons toutes les personnes curieuses de l'IA, quel que soit leur niveau de connaissance. L'apprentissage se fait ensemble, dans la bienveillance.",
-    },
-    {
-      icon: <Users className="h-8 w-8" />,
-      title: "Collaboration",
-      description:
-        "Les meilleures innovations naissent de la collaboration. Nous favorisons les échanges, le partage de connaissances et la co-création entre nos membres.",
-    },
-    {
-      icon: <Heart className="h-8 w-8" />,
-      title: "Innovation responsable",
-      description:
-        "L'IA doit servir l'humain. Nous développons des solutions éthiques, transparentes et respectueuses des valeurs fondamentales de notre société.",
-    },
-    {
-      icon: <Sparkles className="h-8 w-8" />,
-      title: "Transmission",
-      description:
-        "Partager nos connaissances et accompagner les nouveaux venus est au cœur de notre mission. Chaque membre peut à la fois apprendre et enseigner.",
-    },
-  ];
-
   return (
-    <div className="min-h-screen">
-      <Navigation />
-
+    <>
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 gradient-subtle">
         <div className="container mx-auto px-4">
@@ -168,9 +164,7 @@ const About = () => {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 

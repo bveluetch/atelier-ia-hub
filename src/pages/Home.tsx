@@ -2,51 +2,47 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Lightbulb, Users, Rocket, Target, Heart, Zap } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 import heroImage from "@/assets/hero-collaboration.jpg";
 
+const values = [
+  {
+    icon: <Lightbulb className="h-8 w-8" />,
+    title: "Ouverture",
+    description: "Un espace accessible à tous, entrepreneurs, étudiants et curieux de l'IA",
+  },
+  {
+    icon: <Users className="h-8 w-8" />,
+    title: "Collaboration",
+    description: "Apprendre et créer ensemble pour multiplier les possibilités",
+  },
+  {
+    icon: <Heart className="h-8 w-8" />,
+    title: "Innovation responsable",
+    description: "Développer l'IA de manière éthique et au service de l'humain",
+  },
+];
+
+const activities = [
+  {
+    icon: <Target className="h-6 w-6" />,
+    title: "Les Ateliers",
+    description: "Sessions thématiques : initiation IA, prototypage, éthique, création de projets",
+  },
+  {
+    icon: <Rocket className="h-6 w-6" />,
+    title: "Les Projets incubés",
+    description: "Accompagnement de vos idées innovantes avec l'IA",
+  },
+  {
+    icon: <Zap className="h-6 w-6" />,
+    title: "Les Rencontres",
+    description: "Événements réguliers, discussions et présentations de solutions IA",
+  },
+];
+
 const Home = () => {
-  const values = [
-    {
-      icon: <Lightbulb className="h-8 w-8" />,
-      title: "Ouverture",
-      description: "Un espace accessible à tous, entrepreneurs, étudiants et curieux de l'IA",
-    },
-    {
-      icon: <Users className="h-8 w-8" />,
-      title: "Collaboration",
-      description: "Apprendre et créer ensemble pour multiplier les possibilités",
-    },
-    {
-      icon: <Heart className="h-8 w-8" />,
-      title: "Innovation responsable",
-      description: "Développer l'IA de manière éthique et au service de l'humain",
-    },
-  ];
-
-  const activities = [
-    {
-      icon: <Target className="h-6 w-6" />,
-      title: "Les Ateliers",
-      description: "Sessions thématiques : initiation IA, prototypage, éthique, création de projets",
-    },
-    {
-      icon: <Rocket className="h-6 w-6" />,
-      title: "Les Projets incubés",
-      description: "Accompagnement de vos idées innovantes avec l'IA",
-    },
-    {
-      icon: <Zap className="h-6 w-6" />,
-      title: "Les Rencontres",
-      description: "Événements réguliers, discussions et présentations de solutions IA",
-    },
-  ];
-
   return (
-    <div className="min-h-screen">
-      <Navigation />
-
+    <>
       {/* Hero Section */}
       <section className="relative pt-24 pb-20 overflow-hidden">
         <div className="absolute inset-0 gradient-subtle -z-10" />
@@ -174,9 +170,7 @@ const Home = () => {
           </Card>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 

@@ -11,50 +11,46 @@ import {
   Target,
   Lightbulb,
 } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+
+const workshops = [
+  {
+    icon: <GraduationCap className="h-6 w-6" />,
+    title: "Initiation à l'IA",
+    description:
+      "Découvrez les fondamentaux de l'intelligence artificielle, ses applications et son potentiel. Accessible à tous, aucun prérequis technique nécessaire.",
+  },
+  {
+    icon: <Code className="h-6 w-6" />,
+    title: "Prototypage rapide",
+    description:
+      "Apprenez à créer des prototypes fonctionnels avec des outils IA modernes. De l'idée au MVP en quelques heures.",
+  },
+  {
+    icon: <Brain className="h-6 w-6" />,
+    title: "Éthique et IA",
+    description:
+      "Explorez les enjeux éthiques de l'IA : biais algorithmiques, confidentialité, transparence et responsabilité sociale.",
+  },
+  {
+    icon: <Target className="h-6 w-6" />,
+    title: "Création de projets",
+    description:
+      "Transformez votre idée en projet concret. Méthodologie, outils et accompagnement pour lancer votre initiative IA.",
+  },
+];
+
+const projectBenefits = [
+  "Accompagnement personnalisé par des experts",
+  "Accès aux ressources et outils de l'association",
+  "Mise en relation avec le réseau de membres",
+  "Opportunités de financement et de partenariats",
+  "Espace de travail collaboratif",
+  "Mentorat technique et business",
+];
 
 const Activities = () => {
-  const workshops = [
-    {
-      icon: <GraduationCap className="h-6 w-6" />,
-      title: "Initiation à l'IA",
-      description:
-        "Découvrez les fondamentaux de l'intelligence artificielle, ses applications et son potentiel. Accessible à tous, aucun prérequis technique nécessaire.",
-    },
-    {
-      icon: <Code className="h-6 w-6" />,
-      title: "Prototypage rapide",
-      description:
-        "Apprenez à créer des prototypes fonctionnels avec des outils IA modernes. De l'idée au MVP en quelques heures.",
-    },
-    {
-      icon: <Brain className="h-6 w-6" />,
-      title: "Éthique et IA",
-      description:
-        "Explorez les enjeux éthiques de l'IA : biais algorithmiques, confidentialité, transparence et responsabilité sociale.",
-    },
-    {
-      icon: <Target className="h-6 w-6" />,
-      title: "Création de projets",
-      description:
-        "Transformez votre idée en projet concret. Méthodologie, outils et accompagnement pour lancer votre initiative IA.",
-    },
-  ];
-
-  const projectBenefits = [
-    "Accompagnement personnalisé par des experts",
-    "Accès aux ressources et outils de l'association",
-    "Mise en relation avec le réseau de membres",
-    "Opportunités de financement et de partenariats",
-    "Espace de travail collaboratif",
-    "Mentorat technique et business",
-  ];
-
   return (
-    <div className="min-h-screen">
-      <Navigation />
-
+    <>
       {/* Hero */}
       <section className="relative pt-32 pb-20 gradient-subtle">
         <div className="container mx-auto px-4">
@@ -218,9 +214,7 @@ const Activities = () => {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 

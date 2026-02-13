@@ -6,8 +6,6 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Mail, MapPin, Send, Linkedin, Instagram } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -21,7 +19,6 @@ const Contact = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Validation basique
     if (!formData.name || !formData.email || !formData.message) {
       toast({
         title: "Champs manquants",
@@ -31,13 +28,11 @@ const Contact = () => {
       return;
     }
 
-    // Simuler l'envoi
     toast({
       title: "Message envoyé !",
       description: "Nous vous répondrons dans les plus brefs délais.",
     });
 
-    // Reset form
     setFormData({
       name: "",
       email: "",
@@ -47,9 +42,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen">
-      <Navigation />
-
+    <>
       {/* Hero */}
       <section className="relative pt-32 pb-20 gradient-subtle">
         <div className="container mx-auto px-4">
@@ -218,9 +211,7 @@ const Contact = () => {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 

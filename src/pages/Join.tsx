@@ -7,8 +7,29 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { Check, Users, BookOpen, Lightbulb, Network } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+
+const benefits = [
+  {
+    icon: <Network className="h-6 w-6" />,
+    title: "Réseau d'innovateurs",
+    description: "Connectez-vous avec entrepreneurs, étudiants et experts en IA",
+  },
+  {
+    icon: <BookOpen className="h-6 w-6" />,
+    title: "Accès aux ateliers",
+    description: "Participez gratuitement à tous nos ateliers et formations",
+  },
+  {
+    icon: <Lightbulb className="h-6 w-6" />,
+    title: "Accompagnement projet",
+    description: "Bénéficiez de mentorat et de ressources pour vos projets IA",
+  },
+  {
+    icon: <Users className="h-6 w-6" />,
+    title: "Communauté active",
+    description: "Échangez sur Slack, participez aux meetups et événements",
+  },
+];
 
 const Join = () => {
   const { toast } = useToast();
@@ -19,29 +40,6 @@ const Join = () => {
     profile: "curious",
     acceptTerms: false,
   });
-
-  const benefits = [
-    {
-      icon: <Network className="h-6 w-6" />,
-      title: "Réseau d'innovateurs",
-      description: "Connectez-vous avec entrepreneurs, étudiants et experts en IA",
-    },
-    {
-      icon: <BookOpen className="h-6 w-6" />,
-      title: "Accès aux ateliers",
-      description: "Participez gratuitement à tous nos ateliers et formations",
-    },
-    {
-      icon: <Lightbulb className="h-6 w-6" />,
-      title: "Accompagnement projet",
-      description: "Bénéficiez de mentorat et de ressources pour vos projets IA",
-    },
-    {
-      icon: <Users className="h-6 w-6" />,
-      title: "Communauté active",
-      description: "Échangez sur Slack, participez aux meetups et événements",
-    },
-  ];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,7 +53,6 @@ const Join = () => {
       return;
     }
 
-    // Validation basique
     if (!formData.firstName || !formData.lastName || !formData.email) {
       toast({
         title: "Champs manquants",
@@ -65,13 +62,11 @@ const Join = () => {
       return;
     }
 
-    // Simuler l'envoi
     toast({
       title: "Demande envoyée !",
       description: "Nous vous contacterons très bientôt. Bienvenue à L'Atelier IA !",
     });
 
-    // Reset form
     setFormData({
       firstName: "",
       lastName: "",
@@ -82,9 +77,7 @@ const Join = () => {
   };
 
   return (
-    <div className="min-h-screen">
-      <Navigation />
-
+    <>
       {/* Hero */}
       <section className="relative pt-32 pb-20 gradient-subtle">
         <div className="container mx-auto px-4">
@@ -236,9 +229,7 @@ const Join = () => {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 
